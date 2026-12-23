@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Color Commentary · BOX</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="pip.css">
+</head>
+<body>
+<!-- One page, two faces. Console (this page) is where Kris works. Add ?stage and it becomes the clean BOX window that gets shared on the show. -->
+
+<div id="console" class="console">
+  <header class="top">
+    <div class="brand"><img class="logo" src="../img/logo.png" alt=""><span class="word"><b>COLOR COMMENTARY</b><i>BOX</i></span></div>
+    <div class="ver" title="Version">v1.0 · Dec 18, 2026 · CURRENT</div>
+  </header>
+
+  <section class="monitor-wrap">
+    <div class="monitor" id="monitor">
+      <div class="frame" id="frame"></div>
+    </div>
+    <div class="airline">
+      <span class="chip-air" id="airChip">IN THIS WINDOW</span>
+      <button class="btn y" id="popBtn" type="button" title="Open the clean box window (P)">Pop out box</button>
+      <button class="btn" id="snapBtn" type="button" title="Resize the box window to the exact ratio">Snap</button>
+      <button class="btn" id="clearBtn" type="button" title="Back to the slate (B)">Clear (B)</button>
+      <button class="mini" id="layoutBtn" type="button" title="Switch the console shape (L)">Layout</button>
+    </div>
+    <div class="opts">
+      <label>Box <select id="ratioSel">
+        <option value="16:9">16:9</option><option value="4:3">4:3</option><option value="1:1">1:1</option><option value="9:16">9:16</option><option value="21:9">21:9</option>
+      </select></label>
+      <label class="tg"><input type="checkbox" id="optBug"> Bug</label>
+      <label class="tg"><input type="checkbox" id="optLower"> Lower third</label>
+      <label class="tg"><input type="checkbox" id="optCaps"> Captions</label>
+      <label class="tg"><input type="checkbox" id="optGuides"> Guides</label>
+      <label class="tg"><input type="checkbox" id="optFill"> Fill</label>
+    </div>
+  </section>
+
+  <section class="dock">
+    <nav class="pads" id="pads" role="tablist">
+      <button class="pad on" data-tab="search" role="tab"><b>1</b>SEARCH</button>
+      <button class="pad" data-tab="video" role="tab"><b>2</b>VIDEO</button>
+      <button class="pad" data-tab="photos" role="tab"><b>3</b>PHOTOS</button>
+      <button class="pad" data-tab="cards" role="tab"><b>4</b>CARDS</button>
+    </nav>
+
+    <div class="panels">
+      <!-- SEARCH -->
+      <div class="panel" id="p-search">
+        <div class="modes"><button data-m="show" class="on">Our show</button><button data-m="yt">YouTube</button></div>
+        <form id="sForm" autocomplete="off"><input id="sq" type="search" spellcheck="false" placeholder="Search everything we've ever said (/)" aria-label="Search"><button type="submit" aria-label="Search">GO</button></form>
+        <div class="chips" id="sChips"></div>
+        <div class="smeta" id="sMeta">Loading every episode...</div>
+        <div class="results" id="sRes"></div>
+      </div>
+
+      <!-- VIDEO -->
+      <div class="panel hidden" id="p-video">
+        <form id="vForm" autocomplete="off"><input id="vq" type="text" spellcheck="false" placeholder="Paste a YouTube link or a video file link" aria-label="Video link"><button type="submit">LOAD</button></form>
+        <div class="drop" id="vDrop">Or drop a video file here <button class="btn" id="vPick" type="button">Choose file</button><input type="file" id="vFile" accept="video/*" hidden></div>
+        <div class="transport" id="transport">
+          <div class="now" id="vNow">Nothing loaded</div>
+          <input type="range" id="vScrub" min="0" max="1000" value="0" aria-label="Scrub">
+          <div class="times"><span id="vCur">0:00</span><span id="vDur">0:00</span></div>
+          <div class="trow">
+            <button class="btn" data-v="back">-5s</button>
+            <button class="btn y" data-v="toggle" id="vPlay">Play</button>
+            <button class="btn" data-v="fwd">+5s</button>
+            <button class="btn" data-v="mute" id="vMute">Mute (M)</button>
+            <button class="btn" data-v="duck" id="vDuck" title="Drop the box audio so a VoiceMod sound sits on top (D)">Duck (D)</button>
+          </div>
+          <label class="vol">Volume <input type="range" id="vVol" min="0" max="100" value="100"></label>
+        </div>
+        <div class="qhead"><b>UP NEXT</b><span id="qCount"></span><button class="btn ghost" id="qNext" type="button">Next (N)</button><button class="btn ghost" id="qClear" type="button">Clear</button></div>
+        <ol class="queue" id="queue"></ol>
+      </div>
+
+      <!-- PHOTOS -->
+      <div class="panel hidden" id="p-photos">
+        <div class="drop big" id="pDrop">
+          <div><b>Drop photos here, or paste one (Cmd+V).</b><span>Screenshot a tweet, an article or a stat sheet, paste it, it is on the box.</span></div>
+          <div class="prow">
+            <button class="btn" id="pPick" type="button">Choose photos</button><input type="file" id="pFile" accept="image/*" multiple hidden>
+            <form id="pUrlForm"><input id="pUrl" type="text" placeholder="or an image link" spellcheck="false"><button type="submit" class="btn">Add</button></form>
+          </div>
+        </div>
+        <div class="prow tools">
+          <button class="btn" data-ph="prev">&larr; Prev</button>
+          <button class="btn" data-ph="next">Next &rarr;</button>
+          <label class="zoom">Zoom <input type="range" id="pZoom" min="100" max="400" value="100"></label>
+          <button class="btn" data-ph="reset">Reset</button>
+          <button class="btn ghost" data-ph="remove">Remove</button>
+        </div>
+        <div class="hint">On the monitor: drag to move the photo, scroll to zoom.</div>
+        <div class="thumbs" id="thumbs"></div>
+      </div>
+
+      <!-- CARDS -->
+      <div class="panel hidden" id="p-cards">
+        <div class="modes"><button data-c="take" class="on">Take</button><button data-c="score">Score</button><button data-c="clock">Clock</button></div>
+
+        <div class="cardform" id="cf-take">
+          <div class="stamps" id="stamps"></div>
+          <input id="cTag" type="text" placeholder="Tag (HOT TAKE, STAT, BREAKING...)" maxlength="28">
+          <textarea id="cHead" rows="3" placeholder="The headline. Short wins." maxlength="140"></textarea>
+          <input id="cSub" type="text" placeholder="Second line" maxlength="120">
+          <input id="cSrc" type="text" placeholder="Source" maxlength="60">
+          <div class="prow"><label class="tg"><input type="checkbox" id="cInv"> Flip colors</label><button class="btn y" id="cShow" type="button">Show it</button><button class="btn" id="cSave" type="button">Save</button></div>
+        </div>
+
+        <div class="cardform hidden" id="cf-score">
+          <input id="sLabel" type="text" placeholder="FINAL, Q3 4:12, WEEK 15..." maxlength="28">
+          <div class="scorerow"><input id="sNameA" type="text" placeholder="Team A" maxlength="18"><div class="num"><button data-s="A-">-</button><b id="sNumA">0</b><button data-s="A+">+</button></div></div>
+          <div class="scorerow"><input id="sNameB" type="text" placeholder="Team B" maxlength="18"><div class="num"><button data-s="B-">-</button><b id="sNumB">0</b><button data-s="B+">+</button></div></div>
+          <div class="prow"><button class="btn y" id="sShow" type="button">Show it</button><button class="btn" id="sReset" type="button">Zero it</button></div>
+        </div>
+
+        <div class="cardform hidden" id="cf-clock">
+          <input id="kLabel" type="text" placeholder="Segment name" maxlength="28">
+          <div class="prow"><label class="zoom">Minutes <input id="kMin" type="number" min="0" max="99" value="2"></label><label class="zoom">Seconds <input id="kSec" type="number" min="0" max="59" value="0"></label></div>
+          <div class="prow"><button class="btn y" id="kGo" type="button">Start</button><button class="btn" id="kPause" type="button">Pause</button><button class="btn" id="kReset" type="button">Reset</button><button class="btn ghost" data-k="-10">-10s</button><button class="btn ghost" data-k="10">+10s</button></div>
+        </div>
+
+        <div class="qhead"><b>SAVED CARDS</b><span id="savedCount"></span></div>
+        <div class="saved" id="saved"></div>
+      </div>
+    </div>
+  </section>
+  <div class="toast hidden" id="toast"></div>
+</div>
+
+<!-- Stage face: only the box -->
+<div id="stageRoot" class="stageRoot hidden">
+  <div class="frame" id="stageFrame"></div>
+  <button class="arm hidden" id="armBtn" type="button">CLICK ONCE TO ARM THE BOX</button>
+</div>
+
+<script src="pip.js"></script>
+</body>
+</html>
