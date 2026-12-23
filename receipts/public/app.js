@@ -1,4 +1,4 @@
-// Receipts · Color Commentary. v2.4.0 · Dec 18, 2026 · CURRENT
+// Receipts · Color Commentary. v2.4.1 · Dec 23, 2026 · CURRENT
 // Search everything said on the show, open the moment in a lightbox editor, trim it, save it as an MP4, build reels.
 (() => {
   "use strict";

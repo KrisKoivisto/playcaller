@@ -1,6 +1,6 @@
 # Receipts
 
-v2.4.0 · Dec 18, 2026 · CURRENT
+v2.4.1 · Dec 23, 2026 · CURRENT
 
 Color Commentary's on-air search. Live at https://receipts.kriskoivisto.com (Netlify site `receipts-kk`).
 
@@ -39,3 +39,5 @@ v2.2.0: Create clip button in the editor header. Length presets (10, 15, 30, 45,
 v2.2.1: Square and Vertical fit the whole video with bars top and bottom (no zoom). A Video switch (Fit / Fill) crops to fill when you want that.
 v2.3.0: in Square and Vertical (Fit) the bars above and below the video are now branded panels: the chapter title for that moment (or the episode title) up top, the episode, hosts and handle below.
 v2.4.0: date strip on top, channel brand strip on the bottom. Panel top is left-justified: a tag you pick (We got receipts, Ice cold, This didn't age well, In this clip, or your own), the topic (editable, defaults to the episode chapter), then the episode title and time. Bottom has the YouTube and TikTok logos with a handle you can edit (set to @ColorCommentaryPod, not checked against TikTok).
+
+v2.4.1: Box link in the header (opens the share-ready Box at `/pip/` in a new tab; see `PIP.md`).

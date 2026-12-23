@@ -1,4 +1,4 @@
-/* Receipts · Color Commentary. v2.4.0 · Dec 18, 2026 · CURRENT
+/* Receipts · Color Commentary. v2.4.1 · Dec 23, 2026 · CURRENT
    Look and feel from the @ColorCommentaryPod channel: pure black and white, heavy condensed type, outlined word, greyscale faces. */
 :root {
   --bg: #000;
@@ -31,6 +31,9 @@ a { color: inherit; }
 .clipbar { margin-left: auto; display: flex; align-items: center; gap: 12px; }
 .arm { border: 2px solid #fff; background: none; color: #fff; border-radius: 999px; padding: 7px 16px; font-weight: 800; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
 .arm.on { background: #fff; color: #000; }
+.boxlink { border: 2px solid #fff; color: #fff; text-decoration: none; border-radius: 999px; padding: 7px 18px; font-weight: 800; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+.boxlink:hover { background: #fff; color: #000; }
+@media (max-width: 1180px) { .top { flex-wrap: wrap; gap: 8px 12px; padding: 10px 16px; } }
 .len { font-size: 11px; color: var(--dim); font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
 .len select { background: var(--panel2); color: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 5px 8px; font-weight: 800; margin-left: 4px; }
 .ver { font-size: 11px; color: var(--dim); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
