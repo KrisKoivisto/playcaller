@@ -68,3 +68,4 @@ He is the last check, not the first. Every flaw he finds spends his time and his
 | A tagline about steps, not the customer | "this is all about CUSTOMER EASE!" | Who it's for |
 | Store pictures that were raw screens, share preview half black | "I don't like the share preview or these really" | 2, 3 |
 | Invite codes pointed at a web address that didn't exist yet | "This is basic stuff, man. We can't even get off the floor." | First try or never |
+| A scan dropped a kid in TestFlight and her dashboard had no way to join | "She's not linked to me. Come on, man" | Joining works from inside the app, on every screen, in both directions, with no link needed |
