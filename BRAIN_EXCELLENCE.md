@@ -1,12 +1,21 @@
 # BRAIN_EXCELLENCE: the standard
 
-v1 · Dec 29, 2026 · CURRENT · started by Kris: "The standard of excellence needs to be RAISED and if not at least MET."
+v2 · Jan 1, 2027 · CURRENT · started by Kris: "The standard of excellence needs to be RAISED and if not at least MET."
 
 Read this before showing Kris anything he will look at, and before anything goes public. It sits on top of CLAUDE.md. Main copy: the playcaller repo.
 
 ## The standard, in one line
 
 If Kris has to point out the flaw, it wasn't done. Find it first, fix it, then show him.
+
+## First try or never
+
+His words, Jan 1, 2027: "You get one shot with users if it doesn't work the first time. They're never gonna come back. It needs to be perfect."
+
+- Every link, code, button and invite is tried the way a brand-new user would hit it, on the real address, before he sees it or it ships.
+- No link or QR code points at anything that isn't live yet. Not a planned domain, not a page still waiting on someone's step.
+- Nothing fails silently. Every tap ends with the thing happening, or one plain sentence saying what to do.
+- What can't be tried from a chat (two real phones, a real purchase) is called "not tried", out loud.
 
 ## Who it's for
 
@@ -58,3 +67,4 @@ He is the last check, not the first. Every flaw he finds spends his time and his
 | Flat cartoon cash | "dont make the money look so monopoly-y" | Show a real thing |
 | A tagline about steps, not the customer | "this is all about CUSTOMER EASE!" | Who it's for |
 | Store pictures that were raw screens, share preview half black | "I don't like the share preview or these really" | 2, 3 |
+| Invite codes pointed at a web address that didn't exist yet | "This is basic stuff, man. We can't even get off the floor." | First try or never |
